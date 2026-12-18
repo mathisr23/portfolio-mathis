@@ -350,6 +350,163 @@ const id = setTimeout(() => sound.say(VOICE[chapter]), 650);`,
             },
         ],
     },
+    {
+        slug: "abysses",
+        title: "Abysses",
+        kind: "experiment",
+        year: "2026",
+        stack: ["Vite", "JavaScript", "Canvas 2D"],
+        cover: "/work/video/abysses-poster.webp",
+        video: "/work/video/abysses",
+        gallery: [],
+        links: { live: "https://abysses-steel.vercel.app/" },
+        tagline: {
+            en: "A dive from the surface to 3,000 m, drawn entirely in characters, following a dead whale to the sea floor.",
+            fr: "Une plongée de la surface à 3 000 m, dessinée entièrement en caractères, à la suite d'une baleine morte jusqu'au fond.",
+        },
+        role: {
+            en: "Concept, writing, design & development",
+            fr: "Concept, écriture, design & développement",
+        },
+        overview: {
+            en: "It started from ascii-sharks, a small open-source demo of sharks drawn in text. I wanted to see how far the idea could go. Abysses is one scroll from the surface to the abyssal floor: the scroll is the depth, the light fades zone by zone, and 24 real species live at the depth where they belong. Your cursor becomes a lamp in the dark, and every animal you point at opens its own field note. The thread running through it is a humpback whale: it dies at the surface, sinks, and once it reaches the bottom, the scroll stops measuring metres and starts measuring years.",
+            fr: "Tout est parti d'ascii-sharks, une petite démo open source de requins dessinés en texte. Je voulais voir jusqu'où l'idée pouvait aller. Abysses est un seul scroll, de la surface au fond abyssal : le scroll est la profondeur, la lumière baisse zone après zone, et 24 espèces réelles vivent à la profondeur qui est la leur. Le curseur devient une lampe dans le noir, et chaque animal pointé ouvre sa fiche. Le fil rouge, c'est une baleine à bosse : elle meurt en surface, coule, et une fois posée au fond, le scroll ne compte plus des mètres mais des années.",
+        },
+        challenge: {
+            title: { en: "Making a whale read as a whale", fr: "Qu'une baleine se lise comme une baleine" },
+            paragraphs: [
+                {
+                    en: "In a grid where every cell holds one character, an animal is nothing but a cloud of signs. My first whale had the right outline, and still the feedback was that it looked like a big fish with a crest. The outline was not what said \"whale\". The details were: a back and a throat that are not symmetrical, the grooves under the jaw, the bumps on the head, a white pectoral fin a third of the body long, and a tail that lies flat and beats up and down instead of side to side. Once those were in, the same number of cells read as a humpback.",
+                    fr: "Dans une grille où chaque case contient un caractère, un animal n'est qu'un nuage de signes. Ma première baleine avait la bonne silhouette, et pourtant le retour a été : on dirait un gros poisson avec une crête. Ce n'était pas la silhouette qui disait « baleine ». C'étaient les détails : un dos et une gorge qui ne sont pas symétriques, les sillons sous la mâchoire, les bosses sur la tête, une nageoire pectorale blanche longue d'un tiers du corps, et une queue posée à plat qui bat de haut en bas, pas de gauche à droite. Une fois ces détails en place, le même nombre de cases se lisait comme une baleine à bosse.",
+                },
+                {
+                    en: "Movement had the same problem. When a fish reached the edge of the screen it simply flipped, and the illusion broke every time. Now each point of the spine has its own heading: the head turns first, the rotation travels down to the tail, and the body is rebuilt along that curved spine, seen slightly from above so the loop of the turn shows. The part swinging towards you gets a little lighter, the part moving away a little darker.",
+                    fr: "Le mouvement posait le même problème. Quand un poisson arrivait au bord de l'écran, il se retournait d'un coup, et l'illusion cassait à chaque fois. Désormais, chaque point de la colonne vertébrale a son propre cap : la tête tourne d'abord, la rotation descend jusqu'à la queue, et le corps est reconstruit le long de cette colonne courbée, vu un peu du dessus pour que la boucle du virage se voie. La partie qui vient vers nous s'éclaircit un peu, celle qui s'éloigne s'assombrit.",
+                },
+            ],
+            code: {
+                caption: { en: "Simplified from the Abysses source.", fr: "Simplifié depuis le code d'Abysses." },
+                snippet: `// A U-turn, head first: each point of the spine (a = 0 at the head,
+// 1 at the tail) gets its own heading as the turn T goes from 0 to 1.
+const yaw = (a) => {
+  const p = clamp(T * 1.7 - clamp(a) * 0.7); // the tail starts later
+  return Math.PI * smoothstep(p);
+};
+
+// Walk along the spine, then redraw the body around it.
+for (let i = mid + 1; i <= N; i++) {
+  const th = yaw(a0 + (i - 0.5) * da);
+  X[i] = X[i - 1] - Math.cos(th) * da; // along the screen
+  Z[i] = Z[i - 1] - Math.sin(th) * da; // towards you: lighter, and a bit lower
+}`,
+            },
+            next: {
+                en: "The whale got the most attention. Some of the deep-sea species are still drawn more roughly, and they are the next ones I would take back to the same level.",
+                fr: "C'est la baleine qui a reçu le plus de soin. Certaines espèces des abysses sont encore dessinées plus grossièrement, et ce sont les prochaines que je remettrais au même niveau.",
+            },
+        },
+        highlights: [
+            {
+                title: { en: "A real whale fall", fr: "Une vraie chute de baleine" },
+                body: {
+                    en: "Blue sharks bite on the way down, marine snow falls with it, and on the bottom the scroll becomes time: sleeper sharks and hagfish, then a skeleton covered in bone-eating worms, then a small reef, sixty years in a few screens.",
+                    fr: "Des requins peau bleue mordent pendant la descente, la neige marine tombe avec elle, et au fond le scroll devient le temps : requins dormeurs et myxines, puis un squelette couvert de vers mangeurs d'os, puis un petit récif, soixante ans en quelques écrans.",
+                },
+            },
+            {
+                title: { en: "Ink, measured", fr: "L'encre, mesurée" },
+                body: {
+                    en: "The ramp of characters is not taken on faith. The page measures how much of its cell each sign really darkens, in your browser and with your font, and says so when the classic order is wrong.",
+                    fr: "La gamme de caractères n'est pas prise sur parole. La page mesure la part de sa case que chaque signe noircit vraiment, dans votre navigateur et avec votre police, et le dit quand l'ordre classique est faux.",
+                },
+            },
+            {
+                title: { en: "Take one home", fr: "En emporter une" },
+                body: {
+                    en: "At 3,000 m, a workshop exports any creature as a self-contained HTML snippet, a canvas and one dependency-free script, or records it as a video right in the browser.",
+                    fr: "À 3 000 m, un atelier exporte n'importe quelle créature en bloc HTML autonome, un canvas et un script sans dépendance, ou l'enregistre en vidéo directement dans le navigateur.",
+                },
+            },
+        ],
+    },
+    {
+        slug: "huit",
+        title: "Huit",
+        kind: "experiment",
+        year: "2026",
+        stack: ["React", "React Three Fiber", "GLSL", "Blender"],
+        cover: "/work/video/huit-poster.webp",
+        video: "/work/video/huit",
+        gallery: [],
+        links: { live: "https://tapinois.vercel.app/" },
+        tagline: {
+            en: "A calm hide-and-seek game in a miniature park: eight creatures hide in the scenery, and each one you find turns into pixel art.",
+            fr: "Un jeu de cache-cache calme dans un parc miniature : huit créatures se cachent dans le décor, et chacune trouvée se change en pixel art.",
+        },
+        role: {
+            en: "Concept, design, 3D & development",
+            fr: "Concept, design, 3D & développement",
+        },
+        overview: {
+            en: "Huit is made for a ten-minute break. A floating park at golden hour, with a ruin, a village, a mill and two waterfalls, and eight creatures hidden behind walls, under arches and on rooftops. Nothing waits in the middle of a path: you have to look. Click one and the camera dives towards it while the park itself breaks down into pixels, then the creature appears on black, in a single hue, and you can turn it around. A bestiary keeps track and gives a hint for the ones still missing.",
+            fr: "Huit est fait pour une pause de dix minutes. Un parc flottant à l'heure dorée, avec une ruine, un village, un moulin et deux cascades, et huit créatures cachées derrière les murets, sous les arches et sur les toits. Rien n'attend au milieu d'une allée : il faut chercher. Un clic sur l'une d'elles, et la caméra plonge vers elle pendant que le parc lui-même se décompose en pixels, puis la créature apparaît sur fond noir, dans une seule teinte, et on peut la faire tourner. Un bestiaire tient le compte et donne un indice pour celles qui manquent.",
+        },
+        challenge: {
+            title: { en: "Fast on my machine, slow elsewhere", fr: "Fluide chez moi, saccadé ailleurs" },
+            paragraphs: [
+                {
+                    en: "On my computer the park was smooth. Then I had it tested on a more modest laptop, and it stuttered badly. I measured instead of guessing: on my graphics card a frame took 10 to 11 ms, and up to 40 ms on a high-density screen. A laptop without a dedicated GPU is several times slower than that.",
+                    fr: "Sur mon ordinateur, le parc était fluide. Puis je l'ai fait tester sur un ordinateur portable plus modeste, et ça saccadait énormément. J'ai mesuré au lieu de deviner : sur ma carte graphique, une image prenait 10 à 11 ms, et jusqu'à 40 ms sur un écran haute densité. Un portable sans carte graphique dédiée est plusieurs fois plus lent que ça.",
+                },
+                {
+                    en: "The geometry and the shadows were not the problem. The pixels were: to keep thin details from shimmering, the park was rendered at one and a half times the screen size, multisampled, then blurred for the miniature effect. Rendering at screen size instead brought a frame from about 11 ms down to 6 ms on my card. So the park now measures itself. It starts at normal resolution, steps down to 85 % and 70 % and drops the blur when frames get slow, and only goes back up to the sharpest setting if the machine holds 60 fps. A step up that cannot hold becomes the ceiling, so it never flickers between two levels.",
+                    fr: "Ce n'était ni la géométrie ni les ombres. C'étaient les pixels : pour que les détails fins ne scintillent pas, le parc était rendu à une fois et demie la taille de l'écran, multiéchantillonné, puis flouté pour l'effet maquette. Rendre à la taille de l'écran faisait déjà passer une image d'environ 11 ms à 6 ms sur ma carte. Le parc se mesure donc lui-même. Il démarre en résolution normale, descend à 85 % puis 70 % et coupe le flou quand les images ralentissent, et ne remonte au réglage le plus net que si la machine tient 60 images par seconde. Une montée qui ne tient pas devient le plafond, pour ne jamais osciller entre deux niveaux.",
+                },
+            ],
+            code: {
+                caption: { en: "Simplified from the Huit source.", fr: "Simplifié depuis le code de Huit." },
+                snippet: `// Every frame time goes in; the decision is taken once per second.
+if (avg > 1 / 45 && tier > 0) {
+  // a promotion that could not hold becomes the ceiling
+  if (tier === lastPromotion) ceiling = tier - 1;
+  tier--;
+} else if (avg < 1 / 57 && tier < ceiling && ++steady >= 3) {
+  tier++;
+  lastPromotion = tier;
+}
+
+// tiers: 70 %, 85 %, 100 % + depth of field, 150 % supersampling
+const scale = Math.min(TIERS[tier].scale, 2 / devicePixelRatio);`,
+            },
+            next: {
+                en: "I could only simulate a slow graphics card on my own machine. The real test is a more modest machine.",
+                fr: "Je n'ai pu simuler une carte graphique lente que sur ma propre machine. Le vrai test reste une machine plus modeste.",
+            },
+        },
+        highlights: [
+            {
+                title: { en: "Eight creatures, modelled in Blender", fr: "Huit créatures modélisées dans Blender" },
+                body: {
+                    en: "Each creature is built by a Python script in Blender, then exported to glTF: a flame, a galaxy, wet paint, a storm, kintsugi, stained glass, clockwork and coral, each with its own pedestal and its own idle motion.",
+                    fr: "Chaque créature est construite par un script Python dans Blender, puis exportée en glTF : une flamme, une galaxie, de la peinture fraîche, un orage, du kintsugi, un vitrail, une horlogerie et du corail, chacune avec son socle et sa propre animation au repos.",
+                },
+            },
+            {
+                title: { en: "The park turns into pixels", fr: "Le parc se change en pixels" },
+                body: {
+                    en: "The discovery is one transition: during the dive, the whole scene is rendered at a lower and lower resolution through a 4×4 Bayer dither, until it reaches the black of the inspection view.",
+                    fr: "La découverte tient en une transition : pendant la plongée, toute la scène est rendue à une résolution de plus en plus basse à travers une trame de Bayer 4×4, jusqu'à rejoindre le noir de l'inspection.",
+                },
+            },
+            {
+                title: { en: "One map, one source of truth", fr: "Une carte, une seule source" },
+                body: {
+                    en: "Heights, river, stairs and paths come from one height field. The terrain is painted in its shader, and about 350 trees, plus bushes and flowers, are placed around what must stay readable, drawn as instanced meshes.",
+                    fr: "Hauteurs, rivière, escaliers et chemins viennent d'un seul champ de hauteur. Le terrain est peint dans son shader, et environ 350 arbres, plus les buissons et les fleurs, sont placés autour de ce qui doit rester lisible, dessinés en instances.",
+                },
+            },
+        ],
+    },
 ];
 
 export const labProjects: LabProject[] = [
@@ -386,11 +543,13 @@ export type ReelItem =
 // One sequence for the whole body of work, alternating weight so the reel keeps its rhythm
 const reelOrder = [
     "Aetherius",
-    "Nocturne",
+    "Abysses",
     "RNG Reliques",
+    "Huit",
+    "Nocturne",
+    "Still Looking",
     "Museum of 500",
     "Atelier Lvy",
-    "Still Looking",
     "Mnemosyne",
 ];
 

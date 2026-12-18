@@ -38,7 +38,7 @@ export default function CaseStudy({ project }: { project: FeaturedProject }) {
 
     // At this width M and W take far more room than the average letter, so they count for more
     const titleUnits = project.title.length + 0.7 * (project.title.match(/[mw]/gi)?.length ?? 0);
-    const titleSize = `min(12rem, calc((100vw - 3rem) / ${Math.max(titleUnits, 6) * 0.8}))`;
+    const titleSize = `min(12rem, calc((100vw - 3rem) / ${Math.max(titleUnits, 6) * 0.87}))`;
 
     return (
         <article id="main-content">
@@ -132,7 +132,7 @@ export default function CaseStudy({ project }: { project: FeaturedProject }) {
                     <h2 id="challenge-heading" className="lg:col-span-3 font-display text-grey">
                         {t.caseStudy.challenge}
                     </h2>
-                    <div className="lg:col-span-8 lg:col-start-5">
+                    <div className="min-w-0 lg:col-span-8 lg:col-start-5">
                         <h3
                             className="font-display font-extrabold text-3xl md:text-[2.6rem] leading-[1.05] tracking-[-0.02em] max-w-[22ch]"
                             style={{ fontVariationSettings: '"wdth" 118' }}
