@@ -507,6 +507,82 @@ const scale = Math.min(TIERS[tier].scale, 2 / devicePixelRatio);`,
             },
         ],
     },
+    {
+        slug: "aie",
+        title: "AIE",
+        kind: "experiment",
+        year: "2026",
+        stack: ["Vite", "JavaScript", "WebGL2", "GLSL", "Web Audio"],
+        cover: "/work/video/aie-poster.webp",
+        video: "/work/video/aie",
+        gallery: [],
+        links: { live: "https://aie-eye.vercel.app/" },
+        tagline: {
+            en: "A full-screen eye drawn in characters, which lives its own life and opens onto seven trials hidden behind its pupil.",
+            fr: "Un œil plein écran dessiné en caractères, qui vit sa vie et ouvre sur sept épreuves cachées derrière sa pupille.",
+        },
+        role: {
+            en: "Concept, writing, design & development",
+            fr: "Concept, écriture, design & développement",
+        },
+        overview: {
+            en: "AIE is a single eye that fills the whole screen: skin, lids, lashes, brow, iris, every vein of the white. It sleeps until you wake it, then blinks, looks around, dozes off, sulks when you poke its pupil and gets dizzy when you circle it with the mouse. Small lights around it each open a trial. Choose one and the eye opens wide, you dive through the pupil down to the back of the eye, and the trial happens there: reflexes, memory, colour, and real optical experiments such as finding your own blind spot. Fail, and you come back up to an eye that has turned red. Each trial you pass unlocks a new eye.",
+            fr: "AIE, c'est un seul œil qui remplit tout l'écran : peau, paupières, cils, sourcil, iris, chaque veine du blanc. Il dort jusqu'à ce qu'on le réveille, puis il cligne, regarde autour de lui, s'assoupit, boude quand on touche sa pupille et a le tournis quand on tourne autour de lui avec la souris. Des petites lueurs autour de lui ouvrent chacune une épreuve. On en choisit une, l'œil s'ouvre grand, on plonge par la pupille jusqu'au fond de l'œil, et l'épreuve se joue là : réflexes, mémoire, couleur, et de vraies expériences d'optique, comme trouver sa propre tache aveugle. Si on rate, on remonte face à un œil devenu rouge. Chaque épreuve réussie débloque un nouvel œil.",
+        },
+        challenge: {
+            title: { en: "Keeping an eye readable in characters", fr: "Qu'un œil reste lisible en caractères" },
+            paragraphs: [
+                {
+                    en: "The eye is painted first by a shader, at four pixels per character, then turned into signs. My first version simply converted brightness into characters, and the result read as noise: the iris, the lids and the skin all became the same grey texture, and the eye only appeared from far away. Brightness was not enough to tell the parts apart.",
+                    fr: "L'œil est d'abord peint par un shader, à quatre pixels par caractère, puis transformé en signes. Ma première version convertissait simplement la luminosité en caractères, et le résultat se lisait comme du bruit : l'iris, les paupières et la peau devenaient la même texture grise, et l'œil n'apparaissait que de loin. La luminosité ne suffisait pas à distinguer les parties.",
+                },
+                {
+                    en: "So the first pass now also says what it is drawing. In the alpha channel it writes a code for each pixel: skin, lashes, brow, white, iris or pupil. The second pass reads that code and gives each part its own colour and contrast curve, so the white stays white and the iris keeps its colour. Where the image has a strong edge, the character follows its direction, a dash, a slash or a bar, so lids and lashes keep their line instead of dissolving into dots.",
+                    fr: "Le premier passage dit donc aussi ce qu'il dessine. Dans le canal alpha, il écrit un code pour chaque pixel : peau, cils, sourcil, blanc, iris ou pupille. Le second passage lit ce code et donne à chaque partie sa couleur et sa courbe de contraste, si bien que le blanc reste blanc et que l'iris garde sa couleur. Là où l'image a un bord net, le caractère suit sa direction, un tiret, une barre oblique ou droite, pour que paupières et cils gardent leur trait au lieu de se dissoudre en points.",
+                },
+            ],
+            code: {
+                caption: { en: "Simplified from the AIE glyph shader.", fr: "Simplifié depuis le shader de caractères d'AIE." },
+                snippet: `// The eye pass wrote what each pixel is in its alpha:
+// 0 skin, .2 lashes, .4 white, .7 iris, 1 pupil.
+float code = texture(uSrc, cuv).a;
+if (code < 0.05)     { tint = uSkinTint;  lu = smoothstep(0.10, 0.78, L) * 0.78; }
+else if (code < 0.5) { tint = bone;       lu = smoothstep(0.08, 0.86, L); }
+else if (code < 0.85){ tint = irisColour; lu = smoothstep(0.02, 0.62, L); }
+
+// On a sharp edge, pick a character that follows it: - / | \\
+float a = atan(gy, gx) + 1.5708;
+if (length(vec2(gx, gy)) > 0.22) k = N + mod(floor(a / 0.7854 + 0.5), 4.);`,
+            },
+            next: {
+                en: "The eye got most of the care. The trials work and are finished, but they are simpler than the face around them, and they are what I would take further next.",
+                fr: "C'est l'œil qui a reçu le plus de soin. Les épreuves fonctionnent et sont complètes, mais elles restent plus simples que le visage qui les entoure, et c'est ce que je pousserais ensuite.",
+            },
+        },
+        highlights: [
+            {
+                title: { en: "Eight eyes, eight worlds", fr: "Huit yeux, huit mondes" },
+                body: {
+                    en: "Each trial you pass unlocks an eye that changes the whole face, lashes and brow included: a galaxy whose iris turns from Earth to Saturn, lashes that grow into flowers, a camera lens with a seven-blade iris, a solar eclipse in a daytime sky. Each one plays its own one-minute choreography when left alone.",
+                    fr: "Chaque épreuve réussie débloque un œil qui change tout le visage, cils et sourcil compris : une galaxie dont l'iris passe de la Terre à Saturne, des cils qui poussent en fleurs, un objectif photo à diaphragme de sept lames, une éclipse dans un ciel de plein jour. Chacun joue sa propre chorégraphie d'une minute quand on le laisse tranquille.",
+                },
+            },
+            {
+                title: { en: "Trials behind the pupil", fr: "Des épreuves derrière la pupille" },
+                body: {
+                    en: "Seven trials, drawn in the same characters as the eye: catch lights before they fade, repeat where the eye looked, find your blind spot, watch an afterimage appear, spot the iris of a slightly different colour. The experiments end with a question, and the right answer is the way back.",
+                    fr: "Sept épreuves, dessinées dans les mêmes caractères que l'œil : attraper des lueurs avant qu'elles s'éteignent, répéter où l'œil a regardé, trouver sa tache aveugle, voir une image rémanente apparaître, repérer l'iris d'une couleur à peine différente. Les expériences se terminent par une question, et la bonne réponse est le chemin du retour.",
+                },
+            },
+            {
+                title: { en: "It talks, and it has a mood", fr: "Il parle, et il a de l'humeur" },
+                body: {
+                    en: "Every fixed line the eye says is voiced in French, and the anime eye speaks Japanese with French subtitles. Each eye has its own quiet public-domain track: it fades out when the eye falls asleep, drops under the voice, and speeds up slightly as the eye gets annoyed.",
+                    fr: "Chaque phrase fixe de l'œil est dite à voix haute en français, et l'œil anime parle japonais avec des sous-titres français. Chaque œil a sa propre musique discrète, du domaine public : elle s'éteint quand il s'endort, baisse sous la voix et accélère un peu quand il s'agace.",
+                },
+            },
+        ],
+    },
 ];
 
 export const labProjects: LabProject[] = [
@@ -546,8 +622,9 @@ const reelOrder = [
     "Abysses",
     "RNG Reliques",
     "Huit",
-    "Nocturne",
+    "AIE",
     "Still Looking",
+    "Nocturne",
     "Museum of 500",
     "Atelier Lvy",
     "Mnemosyne",
