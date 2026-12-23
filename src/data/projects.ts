@@ -60,8 +60,8 @@ export const featuredProjects: FeaturedProject[] = [
             fr: "Un géant de métal liquide dort dans une eau immobile. Chaque goutte rouge sur son corps mène à un de ses rêves.",
         },
         role: {
-            en: "Concept, art direction & development, built with Claude",
-            fr: "Concept, direction artistique & développement, réalisé avec Claude",
+            en: "Concept, art direction & development",
+            fr: "Concept, direction artistique & développement",
         },
         overview: {
             en: "The French proverb says to beware of still water. Here the water has a body. You stand at the end of a jetty, tiny, looking up at a sleeping giant, and you go into his dreams one by one: a porcelain palace full of angels, a garden made of flesh with a beating heart, a cathedral that is built and falls to ruin as you scroll. In each one, something you do has consequences, and he remembers it. What you change in one dream comes back in the others, and decides how all of this ends.",
