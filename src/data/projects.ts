@@ -46,6 +46,83 @@ export interface LabProject {
 
 export const featuredProjects: FeaturedProject[] = [
     {
+        slug: "leau-qui-dort",
+        title: "L'eau qui dort",
+        kind: "experiment",
+        year: "2026",
+        stack: ["JavaScript", "Three.js", "GLSL", "Python", "Web Audio"],
+        cover: "/work/video/leau-qui-dort-poster.webp",
+        video: "/work/video/leau-qui-dort",
+        gallery: [],
+        links: { live: "https://leau-qui-dort.vercel.app/" },
+        tagline: {
+            en: "A giant of liquid metal sleeps in still water. Each red drop on his body is a way into one of his dreams.",
+            fr: "Un géant de métal liquide dort dans une eau immobile. Chaque goutte rouge sur son corps mène à un de ses rêves.",
+        },
+        role: {
+            en: "Concept, art direction & development, built with Claude",
+            fr: "Concept, direction artistique & développement, réalisé avec Claude",
+        },
+        overview: {
+            en: "The French proverb says to beware of still water. Here the water has a body. You stand at the end of a jetty, tiny, looking up at a sleeping giant, and you go into his dreams one by one: a porcelain palace full of angels, a garden made of flesh with a beating heart, a cathedral that is built and falls to ruin as you scroll. In each one, something you do has consequences, and he remembers it. What you change in one dream comes back in the others, and decides how all of this ends.",
+            fr: "On dit de se méfier de l'eau qui dort. Ici, elle a un corps. On est tout petit au bout d'une jetée, devant un géant endormi, et on entre dans ses rêves un par un : un palais de porcelaine rempli d'anges, un jardin de chair au cœur battant, une cathédrale qui se construit et tombe en ruine au fil du scroll. Dans chacun, un geste a des conséquences, et il s'en souvient. Ce qu'on change dans un rêve revient dans les autres, et décide de la fin.",
+        },
+        challenge: {
+            title: { en: "Making giants move like bodies", fr: "Faire bouger des géants comme des corps" },
+            paragraphs: [
+                {
+                    en: "For a long time the characters were beautiful until they moved. Each pose was sculpted, and the site blended from one to the next. Everything started and stopped together, hands included, so an angel offering you something looked like a machine changing state. The bigger the character, the more it showed.",
+                    fr: "Pendant longtemps, les personnages étaient beaux tant qu'ils ne bougeaient pas. Chaque pose était sculptée, et le site passait de l'une à l'autre en fondu. Tout partait et s'arrêtait en même temps, mains comprises, si bien qu'un ange qui nous tend la main ressemblait à une machine qui change d'état. Et plus le personnage était grand, plus ça se voyait.",
+                },
+                {
+                    en: "So they were given skeletons, and a rule: a gesture starts in the back, goes through the shoulder, and reaches the fingers last. In the cathedral, each joint of the Guardian is a spring with its own speed, slow for the back and quicker towards the hand, so nothing ever stops dead. The rest was a lot of looking: an elbow leaving its shoulder, a hand turning the wrong way, a child holding out the wrong arm. No test catches that. You have to watch the scene and feel that something is off.",
+                    fr: "Ils ont donc reçu un squelette, et une règle : un geste part du dos, passe par l'épaule et arrive aux doigts en dernier. Dans la cathédrale, chaque articulation du Gardien est un ressort avec sa propre vitesse, lente pour le dos, plus vive vers la main, et plus rien ne s'arrête net. Le reste, c'était surtout regarder : un coude qui quitte son épaule, une main qui tourne dans le mauvais sens, un enfant qui tend le mauvais bras. Aucun test n'attrape ça. Il faut regarder la scène et sentir que quelque chose cloche.",
+                },
+            ],
+            code: {
+                caption: { en: "Simplified from the source of the Guardian.", fr: "Simplifié depuis le code du Gardien." },
+                snippet: `// back, shoulder, elbow, wrist, palm, fingers:
+// the further from the spine, the quicker the spring answers
+const SPEED = [2.3, 2.7, 3.2, 3.9, 4.8, 5.6];
+const DAMPING = 0.82; // just under 1: a hint of follow-through
+
+joints.forEach((joint, i) => {
+  const w = SPEED[i];
+  joint.velocity += ((target[i] - joint.angle) * w * w
+                   - 2 * DAMPING * w * joint.velocity) * dt;
+  joint.angle += joint.velocity * dt;
+});`,
+            },
+            next: {
+                en: "It is heavy for a web page: about 12 MB of sculptures before you can go in, half that once compressed. Packing them better is what I would do next, along with an English version.",
+                fr: "Pour une page web, c'est lourd : environ 12 Mo de sculptures avant de pouvoir entrer, la moitié une fois compressées. Mieux les ranger serait la prochaine étape, avec une version anglaise.",
+            },
+        },
+        highlights: [
+            {
+                title: { en: "Three dreams that affect each other", fr: "Trois rêves qui se répondent" },
+                body: {
+                    en: "Each dream can end well or badly, and he keeps it in memory. Scare the heart in the garden, and the palace you knew is no longer the same place. The visit is saved in your browser, so he recognises you when you come back.",
+                    fr: "Chaque rêve peut bien ou mal finir, et il le garde en mémoire. Effrayer le cœur du jardin, et le palais qu'on connaissait n'est plus le même endroit. La visite est gardée dans le navigateur : quand on revient, il nous reconnaît.",
+                },
+            },
+            {
+                title: { en: "Sculpted by code", fr: "Sculpté par le code" },
+                body: {
+                    en: "The people start from an open human body, then Python scripts resculpt it into a giant, angels and visitors, skeletons included. The beasts, the wings and the cathedral, stone by stone, come out of scripts too. The liquid metal, the water and the sky are shaders written for the site.",
+                    fr: "Les personnages partent d'un corps humain libre de droits, que des scripts Python resculptent en géant, en anges et en visiteurs, squelette compris. Les bêtes, les ailes et la cathédrale, pierre par pierre, sortent aussi de scripts. Le métal liquide, l'eau et le ciel sont des shaders écrits pour le site.",
+                },
+            },
+            {
+                title: { en: "Real instruments", fr: "De vrais instruments" },
+                body: {
+                    en: "The music is built from recordings of real strings, harp, organ and gongs, in the public domain. Each place has its own score, which follows what you do, and the page lowers its own resolution when a device struggles, so it stays smooth on a phone.",
+                    fr: "La musique est montée à partir d'enregistrements de vraies cordes, d'une harpe, d'un orgue et de gongs, dans le domaine public. Chaque lieu a la sienne, qui suit ce qu'on fait. Et si un appareil peine, la page baisse d'elle-même sa résolution pour rester fluide, même sur téléphone.",
+                },
+            },
+        ],
+    },
+    {
         slug: "aetherius",
         title: "Aetherius",
         kind: "concept",
@@ -618,6 +695,7 @@ export type ReelItem =
 
 // One sequence for the whole body of work, alternating weight so the reel keeps its rhythm
 const reelOrder = [
+    "L'eau qui dort",
     "Aetherius",
     "Abysses",
     "RNG Reliques",
